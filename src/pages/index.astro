@@ -1,17 +1,104 @@
 ---
-// Temporary page for step 1: shows the tokens (paper, margin, ink, fonts).
-// Replaced by the notebook cover in step 2.
 import Notebook from '../layouts/Notebook.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SlagHeaps from '../components/SlagHeaps.astro';
+import { getEntries, entryHref } from '../lib/entries';
+import { t, defaultLang } from '../i18n/ui';
+
+const L = defaultLang;
+const entries = await getEntries();
+const latest = entries.at(-1);
 ---
-<Notebook title="Tokens check">
-  <main class="ruled-margin" style="min-height:100vh;padding:3rem 1.25rem 3rem calc(var(--margin-width-narrow) + 1.25rem)">
-    <div style="max-width:var(--measure)">
-      <p class="hand">19 December · зима · grudzień</p>
-      <h1 style="font-size:var(--step-3);font-weight:400;margin:0 0 1rem">Child of a Stolen Land</h1>
-      <p>The essay sits on grid paper. Some words are <del>almost said</del> left crossed out.
-        Кириличний текст: абрикоси, терикони, степ. Polskie znaki: zażółć gęślą jaźń.</p>
-      <p class="caption">caption · typewriter · 1998</p>
-      <p><a href="#">a ballpoint-blue link</a> · <span style="color:var(--red)">teacher's red</span></p>
-    </div>
+<Notebook>
+  <main class="home grid-paper">
+    <div class="home-top"><SiteNav /></div>
+
+    <section class="cover" aria-label="The notebook cover">
+      <div class="label">
+        <p class="label-subject caption">{t(L, 'cover.subject')}</p>
+        <div class="label-line">
+          <span class="caption">{t(L, 'cover.for')}</span>
+          <h1 class="hand label-fill label-title">{t(L, 'site.title')}</h1>
+        </div>
+        <div class="label-line">
+          <span class="caption">{t(L, 'cover.of')}</span>
+          <span class="hand label-fill">{t(L, 'cover.owner')}</span>
+        </div>
+      </div>
+      <SlagHeaps class="cover-drawing" />
+    </section>
+
+    {latest && (
+      <section class="latest" aria-labelledby="latest-h">
+        <h2 id="latest-h" class="hand latest-label">{t(L, 'cover.latest')}</h2>
+        <p class="hand latest-date">{latest.data.handwrittenDate}</p>
+        <h3 class="latest-title"><a href={entryHref(latest)}>{latest.data.title}</a></h3>
+        <p class="latest-excerpt">{latest.data.excerpt}</p>
+        <p class="hand"><a href={entryHref(latest)}>{t(L, 'cover.open')} →</a></p>
+      </section>
+    )}
+
+    <p class="author-line hand">{t(L, 'cover.authorLine')}</p>
   </main>
 </Notebook>
+
+<style>
+  .home {
+    min-height: 100vh;
+    padding: 1.5rem 1.25rem 4rem;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .home-top { width: 100%; max-width: 34rem; display: flex; justify-content: flex-end; margin-bottom: 2rem; }
+
+  /* A worn exercise-book cover: soft card, faded edges, a pasted label. */
+  .cover {
+    position: relative;
+    width: min(100%, 30rem);
+    aspect-ratio: 5 / 7;
+    padding: clamp(2.5rem, 12vw, 4rem) clamp(1.5rem, 8vw, 3rem) 1rem;
+    border-radius: 3px 6px 6px 3px;
+    background-color: var(--cover);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.03) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.10), transparent 60%),
+      radial-gradient(ellipse at 90% 100%, rgb(0 0 0 / 0.18), transparent 55%);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.06),
+      inset 10px 0 12px -10px rgb(0 0 0 / 0.35),
+      inset 0 0 40px rgb(0 0 0 / 0.12),
+      0 2px 3px rgb(0 0 0 / 0.15), 0 14px 30px rgb(0 0 0 / 0.12);
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .label {
+    background: var(--paper-deep);
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.12);
+    transform: rotate(-0.6deg);
+    outline: 1px solid var(--grid-line);
+    outline-offset: -6px;
+  }
+  .label-subject { text-align: center; text-transform: uppercase; letter-spacing: 0.2em; margin: 0 0 0.75rem; color: var(--text); }
+  .label-line { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.35rem 0; }
+  .label-line .caption { flex: none; }
+  .label-fill {
+    flex: 1;
+    border-bottom: 1px solid var(--text-soft);
+    padding: 0 0.25rem 0.1rem;
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+  .label-title { margin: 0; font-size: 2rem; font-weight: 600; }
+  .cover :global(.cover-drawing) { margin: auto -9% 0; width: 118%; color: rgb(255 255 255 / 0.55); opacity: 1; }
+
+  .latest { width: min(100%, 30rem); margin-top: 3rem; }
+  .latest-label { font-size: 1.35rem; font-weight: 400; color: var(--ink-faded); margin: 0 0 0.25rem; }
+  .latest-date { margin: 0; font-size: 1.5rem; }
+  .latest-title { font-weight: 400; font-size: var(--step-2); line-height: 1.2; margin: 0.25rem 0 0.5rem; }
+  .latest-title a { color: var(--text); text-decoration: none; }
+  .latest-title a:hover { text-decoration: underline; }
+  .latest-excerpt { margin: 0 0 0.5rem; }
+  .latest a { text-decoration-thickness: 1px; }
+  .author-line { width: min(100%, 30rem); margin-top: 3rem; font-size: 1.6rem; transform: rotate(-1deg); }
+</style>

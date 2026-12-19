@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { remarkNotebook } from './src/lib/remark-notebook.mjs';
 
 // English is the only language for now. Polish and Ukrainian will be added
 // later as extra locales (see README → "Translations later").
@@ -16,5 +17,7 @@ export default defineConfig({
     // as a ballpoint strike-through in tokens.css.
     gfm: true,
     smartypants: true,
+    // {{note:id}} margin notes and loose-print photos (see the file).
+    remarkPlugins: [remarkNotebook],
   },
 });

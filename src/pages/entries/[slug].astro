@@ -1,0 +1,85 @@
+---
+import { render } from 'astro:content';
+import Notebook from '../../layouts/Notebook.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import GrassBlade from '../../components/GrassBlade.astro';
+import { getEntries, entryHref, type Entry } from '../../lib/entries';
+import { getEntry } from 'astro:content';
+import { t, defaultLang } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
+  }));
+}
+
+interface Props { entry: Entry; prev: Entry | null; next: Entry | null }
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const carried = d.objects
+  ? (await Promise.all(d.objects.map((ref) => getEntry(ref)))).filter(Boolean)
+  : [];
+const L = defaultLang;
+---
+<Notebook title={d.title} description={d.excerpt}>
+  <main class="page ruled-margin">
+    <div class="page-inner">
+      <div class="page-top"><SiteNav /></div>
+
+      <article class="essay">
+        <header>
+          <p class="pupil-date hand">{d.handwrittenDate}</p>
+          {d.contentNote && <p class="content-note hand">{d.contentNote}</p>}
+          <h1 class="essay-title">{d.title}</h1>
+        </header>
+
+        <div class="essay-body">
+          <Content />
+        </div>
+
+        <footer class="essay-foot">
+          <GrassBlade />
+          {carried.length > 0 && (
+            <p class="carried caption">
+              {t(L, 'nav.carried')}: {carried.map((o, i) => <>{i > 0 && ', '}<span>{o!.data.title}</span></>)}
+            </p>
+          )}
+          <p class="page-number hand" aria-label={`${t(L, 'entry.page')} ${d.number}`}>— {d.number} —</p>
+        </footer>
+      </article>
+
+      <nav class="turn hand" aria-label="Turn the page">
+        <span class="turn-prev">
+          {prev && <a href={entryHref(prev)} rel="prev">← {t(L, 'entry.previous')}</a>}
+        </span>
+        <span class="turn-next">
+          {next && <a href={entryHref(next)} rel="next">{t(L, 'entry.next')} →</a>}
+        </span>
+      </nav>
+    </div>
+  </main>
+</Notebook>
+
+<style>
+  .essay-title {
+    font-weight: 400;
+    font-size: var(--step-3);
+    line-height: 1.15;
+    margin: 0 0 2.25rem;
+    letter-spacing: -0.005em;
+  }
+  .essay-foot { margin-top: 3rem; }
+  .carried { margin: 1.25rem 0 0; }
+  .page-number { text-align: center; margin: 2rem 0 0; color: var(--ink-faded); }
+  .turn {
+    display: flex; justify-content: space-between; gap: 1rem;
+    margin-top: 2.5rem; padding-top: 1rem;
+    border-top: 1px dashed var(--grid-line);
+    font-size: 1.5rem;
+  }
+  .turn a { text-decoration: none; }
+  .turn a:hover { text-decoration: underline; }
+</style>

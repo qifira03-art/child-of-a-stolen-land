@@ -20,6 +20,14 @@ export const ui = {
     'entry.page': 'page',
     'cover.latest': 'the last page written',
     'cover.subject': 'Exercise book',
+    'cover.for': 'for',
+    'cover.of': 'of',
+    'cover.open': 'open the page',
+    'contents.title': 'Contents',
+    // The author's short handwritten line under the cover.
+    'cover.authorLine': '[A short line by the author goes here]',
+    // What fills the "of ____" line on the cover label.
+    'cover.owner': '[name or nickname — the author]',
   },
 } as const;
 

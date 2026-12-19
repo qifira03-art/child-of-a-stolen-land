@@ -1,0 +1,59 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { getSeasons, entryHref } from '../lib/entries';
+import { t, defaultLang } from '../i18n/ui';
+
+const L = defaultLang;
+const seasons = await getSeasons();
+---
+<Notebook title={t(L, 'contents.title')}>
+  <main class="page ruled-margin">
+    <div class="page-inner">
+      <div class="page-top"><SiteNav /></div>
+      <h1 class="pencil-title hand">{t(L, 'contents.title')}</h1>
+
+      {seasons.map((season) => (
+        <section class="season">
+          <h2 class="season-name hand">{season.name}</h2>
+          <ol class="pencil-list">
+            {season.entries.map((e) => (
+              <li>
+                <a href={entryHref(e)} class="pencil-row">
+                  <span class="row-date hand">{e.data.handwrittenDate}</span>
+                  <span class="row-title hand">{e.data.title}</span>
+                  <span class="row-leader" aria-hidden="true"></span>
+                  <span class="row-num hand"><span class="visually-hidden">{t(L, 'entry.page')} </span>{e.data.number}</span>
+                </a>
+                <p class="row-excerpt">{e.data.excerpt}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </main>
+</Notebook>
+
+<style>
+  /* Written in pencil: graphite colour, handwriting, soft. */
+  .pencil-title { font-size: 2.6rem; color: var(--pencil); font-weight: 400; margin: 0 0 2rem; }
+  .season { margin-bottom: 2.5rem; }
+  .season-name {
+    font-size: 1.7rem; font-weight: 400; color: var(--pencil);
+    margin: 0 0 0.75rem;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  }
+  .pencil-list { list-style: none; margin: 0; padding: 0; }
+  .pencil-list li { margin: 0 0 1.25rem; }
+  .pencil-row {
+    display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+    color: var(--pencil); text-decoration: none;
+  }
+  .pencil-row:hover .row-title { text-decoration: underline; }
+  .row-date { font-size: 1.25rem; flex: none; }
+  .row-title { font-size: 1.55rem; color: var(--text); }
+  .row-leader { flex: 1; min-width: 2rem; border-bottom: 1px dotted var(--pencil); transform: translateY(-0.3em); }
+  .row-num { font-size: 1.35rem; flex: none; }
+  .row-excerpt { margin: 0.1rem 0 0; font-size: var(--step--1); color: var(--text-soft); }
+</style>

@@ -72,3 +72,96 @@ del, s {
   overflow: hidden; clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ── The page: grid paper with the red margin ─────────────── */
+.page {
+  min-height: 100vh;
+  padding: 1.5rem 1.25rem 4rem calc(var(--margin-width-narrow) + 1rem);
+}
+.page-inner { max-width: var(--measure); }
+.page-top {
+  display: flex; justify-content: flex-end;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 60rem) {
+  .page { padding-left: calc(var(--margin-width) + 2.5rem); padding-top: 2rem; }
+}
+
+/* ── Essay text, from Markdown ────────────────────────────── */
+.essay-body > * + * { margin-top: 0; }
+.essay-body p { margin: 0 0 var(--grid-size); hyphens: auto; }
+.essay-body h2, .essay-body h3 { font-weight: 600; font-size: var(--step-1); margin: 2.5rem 0 1rem; }
+.essay-body blockquote {
+  margin: 1.5rem 0; padding-left: 1rem;
+  border-left: 1px solid var(--ink-faded);
+  font-style: italic;
+}
+.essay-body hr { border: 0; text-align: center; margin: 2rem 0; }
+.essay-body hr::after { content: '* * *'; font-family: var(--font-hand); color: var(--ink-faded); font-size: 1.4rem; }
+
+/* Margin notes: in the text on a phone, in the red margin on a wide screen. */
+.margin-note {
+  display: block;
+  margin: 0.25rem 0 0.75rem 1rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--ink-faded);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+@media (min-width: 60rem) {
+  .margin-note {
+    float: left; clear: left;
+    width: calc(var(--margin-width) - 1.5rem);
+    margin: 0.15rem 0 0.5rem calc(-1 * (var(--margin-width) + 2.5rem) + 0.75rem);
+    padding: 0; border: 0;
+    transform: rotate(-2deg);
+    text-align: right;
+  }
+}
+
+/* Photographs: loose prints, slightly tilted, with photo corners. */
+.print { margin: 2.5rem 0; max-width: min(100%, 26rem); }
+.print-right { margin-left: auto; }
+.print-paper {
+  position: relative; display: block;
+  background: var(--photo-border);
+  padding: 0.55rem 0.55rem 1.4rem;
+  box-shadow: var(--photo-shadow);
+  transform: rotate(-1.6deg);
+}
+.print-right .print-paper { transform: rotate(1.3deg); }
+.print-paper img { display: block; width: 100%; height: auto; filter: var(--photo-filter); }
+/* the four little black paper corners holding the print */
+.print-paper::before, .print-paper::after,
+.print::before, .print::after { content: none; }
+.print-paper { --c: 1.4rem; }
+.print-paper {
+  background-image:
+    linear-gradient(135deg, var(--photo-corner) 50%, transparent 50%),
+    linear-gradient(225deg, var(--photo-corner) 50%, transparent 50%),
+    linear-gradient(45deg, var(--photo-corner) 50%, transparent 50%),
+    linear-gradient(315deg, var(--photo-corner) 50%, transparent 50%);
+  background-size: var(--c) var(--c);
+  background-position: -0.35rem -0.35rem, calc(100% + 0.35rem) -0.35rem, -0.35rem calc(100% + 0.35rem), calc(100% + 0.35rem) calc(100% + 0.35rem);
+  background-repeat: no-repeat;
+  background-color: var(--photo-border);
+}
+.print figcaption {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 1.35rem;
+  transform: rotate(-1deg);
+}
+
+/* The handwritten date at the top of a page, the way a pupil dates it. */
+.pupil-date {
+  margin: 0 0 1.75rem;
+  text-align: right;
+  font-size: 1.7rem;
+}
+.content-note {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  color: var(--ink-faded);
+}

@@ -1,0 +1,21 @@
+---
+// Faint line drawing of terrikony (slag heaps) on a flat horizon,
+// with a few blades of steppe grass. Decorative only.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<svg class={`slag-heaps ${cls}`} viewBox="0 0 400 70" aria-hidden="true" focusable="false"
+  fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 60 H400" opacity=".6" />
+  <path d="M38 60 Q70 30 92 16 Q101 11 110 17 Q135 34 170 60" />
+  <path d="M150 60 Q175 42 190 34 Q197 31 204 35 Q222 46 244 60" opacity=".75" />
+  <path d="M272 60 Q296 44 309 37 Q314 35 319 38 Q336 48 356 60" opacity=".55" />
+  <path d="M92 16 l-6 -4 M101 11 l2 -5" opacity=".5" />
+  <g opacity=".7">
+    <path d="M14 60 q2 -9 -2 -16" /><path d="M18 60 q1 -12 6 -18" /><path d="M22 60 q-1 -7 -5 -11" />
+    <path d="M372 60 q-2 -10 3 -17" /><path d="M377 60 q2 -8 -1 -14" /><path d="M381 60 q0 -11 6 -15" />
+  </g>
+</svg>
+<style>
+  .slag-heaps { display: block; width: 100%; height: auto; color: var(--ochre); opacity: 0.75; }
+</style>
