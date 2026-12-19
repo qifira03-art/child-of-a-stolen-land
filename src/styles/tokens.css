@@ -1,136 +1,100 @@
 /*
- * Design tokens — the one place to change how the notebook looks.
- * Colours, fonts, grid paper, margin width, motion.
+ * Design tokens — the one place to change how the album looks.
  *
- * Light theme: a Soviet-era school exercise book in daylight.
- * Dark theme: the same notebook read at night with the lights off.
+ * The idea: a family photo album and the loose pages kept inside it.
+ * Textured paper, faded prints held by tape and photo corners, titles
+ * written by hand in dark red ink, quiet serif text.
+ *
+ * Light: the album in daylight. Dark: the same album at night, lamp off.
  */
 
 :root {
   color-scheme: light dark;
 
-  /* ── Colours: paper and dust ─────────────────────────── */
-  --paper: #f3efe3;            /* notebook-paper off-white */
-  --paper-deep: #e9e2cf;       /* edges, the cover label, photo backs */
-  --cover: #8e9a8a;            /* faded exercise-book cover */
-  --cover-shade: #6f7a6c;
+  /* ── Paper ───────────────────────────────────────────── */
+  --album: #e9e3d7;            /* the album page: warm grey-cream */
+  --sheet: #f4efe5;            /* a loose written page laid on it */
+  --sheet-edge: rgb(60 45 30 / 0.10);
+  --grain-opacity: 0.32;       /* strength of the paper texture */
 
-  /* ── Colours: ink and graphite ───────────────────────── */
-  --text: #26241f;             /* coal: essay text */
-  --text-soft: #5b5750;        /* ash: captions, quiet labels */
-  --ink: #1d3a8a;              /* ballpoint blue: handwriting and links */
-  --ink-faded: #4a62a8;        /* ballpoint that has been pressed lightly */
-  --pencil: #6b6861;           /* graphite for the contents page */
-  --ochre: #a9843f;            /* faded steppe ochre: drawings only, too pale for text */
-
-  /* The one accent: the teacher's red pen. Use sparingly. */
-  --red: #b3302a;
-  --red-margin: rgb(179 48 42 / 0.55);   /* the ruled margin line */
-
-  /* ── Grid paper ──────────────────────────────────────── */
-  --grid-size: 1.25rem;                  /* one square, ~5 mm on paper */
-  --grid-line: rgb(80 120 160 / 0.16);   /* faded blue-grey squares */
-  --grid-line-width: 1px;
-
-  /* ── The margin ──────────────────────────────────────── */
-  --margin-width: 9rem;          /* red-ruled margin on wide screens */
-  --margin-width-narrow: 1.5rem; /* on a phone the margin is just a line */
-  --measure: 38rem;              /* line length of the essay */
-
-  /* ── Type ────────────────────────────────────────────── */
-  /* All three cover Latin, Latin Extended (Polish) and Cyrillic. */
-  --font-essay: 'Lora', 'PT Serif', Georgia, 'Times New Roman', serif;
-  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
-  --font-caption: 'PT Mono', 'Courier New', ui-monospace, monospace;
-
-  --step--1: 0.875rem;
-  --step-0: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* essay body */
-  --step-1: 1.35rem;
-  --step-2: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
-  --step-3: clamp(2rem, 1.5rem + 2vw, 2.9rem);
-  --hand-size: 1.45em;          /* Caveat runs small; scale it up */
-  --leading: 1.75;              /* roughly sits on the grid */
+  /* ── Ink ─────────────────────────────────────────────── */
+  --text: #2c2723;             /* essay text: old black ink */
+  --text-soft: #6a6158;        /* captions, quiet labels */
+  --ink: #3d3631;              /* handwriting: dark brown-black pen */
+  --red: #8b2a22;              /* titles in dark red ink, links */
+  --red-soft: rgb(139 42 34 / 0.55);
+  --ochre: #a9843f;            /* faint drawings only, too pale for text */
 
   /* ── Photographs ─────────────────────────────────────── */
-  --photo-border: #fbf9f3;
-  --photo-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 6px 14px rgb(0 0 0 / 0.10);
-  --photo-filter: sepia(0.18) saturate(0.85) brightness(1.06) contrast(0.92);
-  --photo-corner: #2b2925;
+  --print-border: #f8f5ee;     /* the white border of an old print */
+  --print-shadow: 0 1px 1px rgb(40 30 20 / 0.18), 0 8px 18px -4px rgb(40 30 20 / 0.28);
+  --print-shadow-lift: 0 2px 3px rgb(40 30 20 / 0.18), 0 18px 34px -8px rgb(40 30 20 / 0.38);
+  /* faded, warm, a little overexposed; colour comes back on hover */
+  --print-filter: sepia(0.45) saturate(0.5) brightness(1.05) contrast(0.88);
+  --print-filter-awake: sepia(0.12) saturate(0.9) brightness(1.02) contrast(0.96);
+  --tape: rgb(222 210 182 / 0.72);
+  --corner: #26221f;
+
+  /* ── Type ────────────────────────────────────────────── */
+  /* Every font covers Latin, Polish (Latin Extended) and Cyrillic. */
+  --font-script: 'Marck Script', 'Caveat', cursive;           /* titles */
+  --font-hand: 'Caveat', 'Marck Script', cursive;              /* notes, dates */
+  --font-essay: 'Cormorant Garamond', 'Lora', Georgia, serif;  /* essays */
+  --font-caption: 'PT Mono', 'Courier New', ui-monospace, monospace; /* labels */
+
+  --step--1: 0.85rem;
+  --step-0: clamp(1.2rem, 1.1rem + 0.35vw, 1.35rem);   /* essay body */
+  --step-1: 1.5rem;
+  --step-2: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
+  --step-3: clamp(2.8rem, 1.8rem + 4.5vw, 5.2rem);     /* script titles */
+  --leading: 1.62;
+
+  /* ── Layout ──────────────────────────────────────────── */
+  --measure: 36rem;            /* line length of an essay */
+  --gutter: 9rem;              /* margin for handwritten notes, desktop */
 
   /* ── Motion ──────────────────────────────────────────── */
-  --fade-in: 1.6s;              /* the only animation: a slow page fade */
+  --fade-in: 1.4s;             /* the page fades in once */
+  --settle: 450ms;             /* a print lifting when you point at it */
 }
 
-/* Night: ash-black page, faded blue ink. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #1a1917;
-    --paper-deep: #24221f;
-    --cover: #3b423a;
-    --cover-shade: #2c322b;
-
-    --text: #d8d2c4;
-    --text-soft: #a39d90;
-    --ink: #94aadf;
-    --ink-faded: #7b8fbf;
-    --pencil: #a6a197;
+    --album: #1b1917;
+    --sheet: #24211e;
+    --sheet-edge: rgb(0 0 0 / 0.5);
+    --grain-opacity: 0.22;
+    --text: #ddd5c8;
+    --text-soft: #a69d90;
+    --ink: #cfc5b6;
+    --red: #dc8f82;
+    --red-soft: rgb(220 143 130 / 0.5);
     --ochre: #b8995a;
-
-    --red: #db7a70;
-    --red-margin: rgb(219 122 112 / 0.40);
-
-    --grid-line: rgb(150 170 200 / 0.08);
-
-    --photo-border: #d9d3c4;
-    --photo-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 16px rgb(0 0 0 / 0.45);
-    --photo-filter: sepia(0.2) saturate(0.75) brightness(0.88) contrast(0.95);
-    --photo-corner: #0d0c0b;
+    --print-border: #d8d1c2;
+    --print-shadow: 0 1px 1px rgb(0 0 0 / 0.5), 0 8px 18px -4px rgb(0 0 0 / 0.6);
+    --print-shadow-lift: 0 2px 3px rgb(0 0 0 / 0.5), 0 18px 34px -8px rgb(0 0 0 / 0.7);
+    --print-filter: sepia(0.35) saturate(0.5) brightness(0.85) contrast(0.92);
+    --print-filter-awake: sepia(0.12) saturate(0.85) brightness(0.92) contrast(0.96);
+    --tape: rgb(190 178 150 / 0.55);
+    --corner: #0c0b0a;
   }
 }
 
-/* A manual override, if a theme switch is ever added. */
-:root[data-theme='dark'] {
-  --paper: #1a1917;
-  --paper-deep: #24221f;
-  --cover: #3b423a;
-  --cover-shade: #2c322b;
-  --text: #d8d2c4;
-  --text-soft: #a39d90;
-  --ink: #94aadf;
-  --ink-faded: #7b8fbf;
-  --pencil: #a6a197;
-  --ochre: #b8995a;
-  --red: #db7a70;
-  --red-margin: rgb(219 122 112 / 0.40);
-  --grid-line: rgb(150 170 200 / 0.08);
-  --photo-border: #d9d3c4;
-  --photo-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 16px rgb(0 0 0 / 0.45);
-  --photo-filter: sepia(0.2) saturate(0.75) brightness(0.88) contrast(0.95);
-  --photo-corner: #0d0c0b;
+/* Paper grain: an SVG noise pattern, drawn in code, no image file. */
+.paper {
+  background-color: var(--album);
+  position: relative;
+  isolation: isolate;
 }
-
-/*
- * Grid paper, drawn in CSS (no image). Add the class to any surface.
- * Two repeating gradients: vertical and horizontal hairlines.
- */
-.grid-paper {
-  background-color: var(--paper);
+.paper::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
   background-image:
-    linear-gradient(to right, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width)),
-    linear-gradient(to bottom, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width));
-  background-size: var(--grid-size) var(--grid-size);
-}
-
-/* The red ruled margin on the left of a page. */
-.ruled-margin {
-  --_margin: var(--margin-width-narrow);
-  background-image:
-    linear-gradient(to right, transparent calc(var(--_margin) - 1px), var(--red-margin) calc(var(--_margin) - 1px), var(--red-margin) var(--_margin), transparent var(--_margin)),
-    linear-gradient(to right, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width)),
-    linear-gradient(to bottom, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width));
-  background-size: 100% 100%, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
-  background-color: var(--paper);
-}
-@media (min-width: 60rem) {
-  .ruled-margin { --_margin: var(--margin-width); }
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.25), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgb(60 40 20 / 0.10), transparent 60%);
+  mix-blend-mode: multiply;
 }

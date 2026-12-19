@@ -8,52 +8,50 @@ const L = defaultLang;
 const seasons = await getSeasons();
 ---
 <Notebook title={t(L, 'contents.title')}>
-  <main class="page ruled-margin">
-    <div class="page-inner">
-      <div class="page-top"><SiteNav /></div>
-      <h1 class="pencil-title hand">{t(L, 'contents.title')}</h1>
-
+  <main class="paper wrap">
+    <div class="top"><SiteNav /></div>
+    <article class="sheet">
+      <h1 class="script title">{t(L, 'contents.title')}</h1>
       {seasons.map((season) => (
         <section class="season">
-          <h2 class="season-name hand">{season.name}</h2>
-          <ol class="pencil-list">
+          <h2 class="label season-name">{season.name}</h2>
+          <ol class="list">
             {season.entries.map((e) => (
               <li>
-                <a href={entryHref(e)} class="pencil-row">
-                  <span class="row-date hand">{e.data.handwrittenDate}</span>
-                  <span class="row-title hand">{e.data.title}</span>
+                <a href={entryHref(e)} class="row">
+                  <span class="hand row-title">{e.data.title}</span>
                   <span class="row-leader" aria-hidden="true"></span>
-                  <span class="row-num hand"><span class="visually-hidden">{t(L, 'entry.page')} </span>{e.data.number}</span>
+                  <span class="hand row-num"><span class="visually-hidden">{t(L, 'entry.page')} </span>{e.data.number}</span>
                 </a>
-                <p class="row-excerpt">{e.data.excerpt}</p>
+                <p class="row-meta"><span class="hand row-date">{e.data.handwrittenDate}</span> · {e.data.excerpt}</p>
               </li>
             ))}
           </ol>
         </section>
       ))}
-    </div>
+    </article>
   </main>
 </Notebook>
 
 <style>
-  /* Written in pencil: graphite colour, handwriting, soft. */
-  .pencil-title { font-size: 2.6rem; color: var(--pencil); font-weight: 400; margin: 0 0 2rem; }
-  .season { margin-bottom: 2.5rem; }
-  .season-name {
-    font-size: 1.7rem; font-weight: 400; color: var(--pencil);
-    margin: 0 0 0.75rem;
-    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  .wrap { min-height: 100vh; padding: 1.25rem 0.75rem 3rem; }
+  .top { max-width: 44rem; margin: 0 auto 1.5rem; display: flex; justify-content: flex-end; padding: 0 0.5rem; }
+  .sheet {
+    max-width: 44rem; margin: 0 auto; background: var(--sheet);
+    padding: 3rem clamp(1.5rem, 6vw, 4.5rem) 2.5rem;
+    box-shadow: 0 0 0 1px var(--sheet-edge), 0 14px 30px -12px rgb(40 30 20 / 0.25);
+    transform: rotate(0.3deg);
   }
-  .pencil-list { list-style: none; margin: 0; padding: 0; }
-  .pencil-list li { margin: 0 0 1.25rem; }
-  .pencil-row {
-    display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
-    color: var(--pencil); text-decoration: none;
-  }
-  .pencil-row:hover .row-title { text-decoration: underline; }
-  .row-date { font-size: 1.25rem; flex: none; }
-  .row-title { font-size: 1.55rem; color: var(--text); }
-  .row-leader { flex: 1; min-width: 2rem; border-bottom: 1px dotted var(--pencil); transform: translateY(-0.3em); }
-  .row-num { font-size: 1.35rem; flex: none; }
-  .row-excerpt { margin: 0.1rem 0 0; font-size: var(--step--1); color: var(--text-soft); }
+  .title { font-size: var(--step-2); text-align: center; margin: 0 0 2.5rem; }
+  .season { margin-bottom: 2.25rem; }
+  .season-name { margin: 0 0 1rem; color: var(--red); font-weight: 400; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { margin: 0 0 1.3rem; }
+  .row { display: flex; align-items: baseline; gap: 0.6rem; color: var(--ink); text-decoration: none; }
+  .row:hover .row-title { text-decoration: underline; text-decoration-thickness: 1px; }
+  .row-title { font-size: 1.6rem; }
+  .row-leader { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted var(--text-soft); transform: translateY(-0.3em); }
+  .row-num { font-size: 1.4rem; }
+  .row-meta { margin: 0.1rem 0 0; font-size: 1.05rem; color: var(--text-soft); line-height: 1.4; }
+  .row-date { font-size: 1.2rem; }
 </style>

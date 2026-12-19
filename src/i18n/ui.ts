@@ -24,6 +24,11 @@ export const ui = {
     'cover.of': 'of',
     'cover.open': 'open the page',
     'contents.title': 'Contents',
+    'album.kicker': 'a family album',
+    'album.hint': 'choose a photograph to open its page',
+    'album.pages': 'Pages of the album',
+    'album.allPages': 'all pages, in order',
+    'entry.backToAlbum': 'back to the album',
     // The author's short handwritten line under the cover.
     'cover.authorLine': '[A short line by the author goes here]',
     // What fills the "of ____" line on the cover label.

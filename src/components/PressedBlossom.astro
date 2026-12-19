@@ -1,0 +1,24 @@
+---
+// A pressed apricot blossom on a short twig, as if left between pages.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<svg class={`blossom ${cls}`} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".85">
+    <path d="M8 112 C30 92 46 78 62 62" />
+    <path d="M30 94 q-8 -6 -10 -16 M42 82 q10 -2 16 4" opacity=".7" />
+  </g>
+  <g transform="translate(66 56)">
+    {[0, 72, 144, 216, 288].map((a) => (
+      <ellipse cx="0" cy="-13" rx="9" ry="12.5" transform={`rotate(${a})`} fill="var(--blossom-fill)" stroke="currentColor" stroke-width=".8" opacity=".9" />
+    ))}
+    <circle r="3.2" fill="var(--blossom-heart)" />
+    {[20, 70, 130, 190, 250, 310].map((a) => (
+      <path d={`M0 0 L0 -7`} transform={`rotate(${a})`} stroke="var(--blossom-heart)" stroke-width=".8" />
+    ))}
+  </g>
+</svg>
+<style>
+  .blossom { --blossom-fill: rgb(240 214 205 / 0.75); --blossom-heart: #b06a4a; color: #a77b62; width: 7rem; height: auto; display: block; }
+  @media (prefers-color-scheme: dark) { .blossom { --blossom-fill: rgb(150 110 100 / 0.45); color: #8a6a58; } }
+</style>

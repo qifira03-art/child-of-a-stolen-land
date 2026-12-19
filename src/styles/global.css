@@ -1,167 +1,114 @@
-@import '@fontsource/lora/400.css';
-@import '@fontsource/lora/400-italic.css';
-@import '@fontsource/lora/600.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/marck-script/400.css';
 @import '@fontsource/caveat/400.css';
 @import '@fontsource/caveat/600.css';
 @import '@fontsource/pt-mono/400.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--album);
   color: var(--text);
   font-family: var(--font-essay);
+  font-weight: 500;
   font-size: var(--step-0);
   line-height: var(--leading);
   animation: page-fade var(--fade-in) ease-out both;
 }
+@keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes page-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body { animation: none; }
-}
-
-a {
-  color: var(--ink);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-}
+a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible {
-  outline: 2px dashed var(--ink);
-  outline-offset: 3px;
-}
+:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px; }
 
-/* Handwriting: dates, margin notes, corrections. */
-.hand {
-  font-family: var(--font-hand);
-  font-size: var(--hand-size);
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-/* Captions only. */
-.caption {
+.script { font-family: var(--font-script); font-weight: 400; color: var(--red); line-height: 1.1; }
+.hand { font-family: var(--font-hand); color: var(--ink); line-height: 1.2; }
+.label {
   font-family: var(--font-caption);
   font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
   color: var(--text-soft);
-  letter-spacing: 0.01em;
+}
+.caption { font-family: var(--font-caption); font-size: var(--step--1); color: var(--text-soft); }
+
+/* ~~crossed out~~ in Markdown: a pen line, left readable. */
+del, s { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 0.08em; color: inherit; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── A print: an old photograph with a white border ──────────── */
+.print {
+  position: relative;
+  display: block;
+  background: var(--print-border);
+  padding: 0.55rem 0.55rem 0.55rem;
+  box-shadow: var(--print-shadow);
+  transform: rotate(var(--r, -1.5deg));
+}
+.print img { display: block; width: 100%; height: auto; filter: var(--print-filter); }
+/* held by a strip of tape */
+.print.taped::before {
+  content: ''; position: absolute; z-index: 1;
+  top: -0.8rem; left: 50%; width: 5.5rem; height: 1.6rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.06);
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+}
+/* or by four black paper corners */
+.print.cornered {
+  --c: 1.5rem;
+  background-image:
+    linear-gradient(135deg, var(--corner) 50%, transparent 50%),
+    linear-gradient(225deg, var(--corner) 50%, transparent 50%),
+    linear-gradient(45deg, var(--corner) 50%, transparent 50%),
+    linear-gradient(315deg, var(--corner) 50%, transparent 50%);
+  background-size: var(--c) var(--c);
+  background-position: -0.4rem -0.4rem, calc(100% + 0.4rem) -0.4rem, -0.4rem calc(100% + 0.4rem), calc(100% + 0.4rem) calc(100% + 0.4rem);
+  background-repeat: no-repeat;
+  background-color: var(--print-border);
 }
 
-/* ~~crossed out~~ in Markdown: a ballpoint line, left readable. */
-del, s {
-  text-decoration: line-through;
-  text-decoration-color: var(--ink);
-  text-decoration-thickness: 0.09em;
-  color: inherit;
-}
+/* ── Essay text, from Markdown ───────────────────────────────── */
+.essay-body p { margin: 0 0 1.1em; hyphens: auto; }
+.essay-body h2, .essay-body h3 { font-family: var(--font-script); color: var(--red); font-weight: 400; font-size: var(--step-2); margin: 2.5rem 0 1rem; text-align: center; }
+.essay-body blockquote { margin: 1.75rem 0; padding: 0 1.5rem; font-style: italic; color: var(--text-soft); }
+.essay-body hr { border: 0; text-align: center; margin: 2.25rem 0; }
+.essay-body hr::after { content: '⁂'; color: var(--red-soft); font-size: 1.3rem; }
 
-.visually-hidden {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* ── The page: grid paper with the red margin ─────────────── */
-.page {
-  min-height: 100vh;
-  padding: 1.5rem 1.25rem 4rem calc(var(--margin-width-narrow) + 1rem);
-}
-.page-inner { max-width: var(--measure); }
-.page-top {
-  display: flex; justify-content: flex-end;
-  margin-bottom: 2.5rem;
-}
-@media (min-width: 60rem) {
-  .page { padding-left: calc(var(--margin-width) + 2.5rem); padding-top: 2rem; }
-}
-
-/* ── Essay text, from Markdown ────────────────────────────── */
-.essay-body > * + * { margin-top: 0; }
-.essay-body p { margin: 0 0 var(--grid-size); hyphens: auto; }
-.essay-body h2, .essay-body h3 { font-weight: 600; font-size: var(--step-1); margin: 2.5rem 0 1rem; }
-.essay-body blockquote {
-  margin: 1.5rem 0; padding-left: 1rem;
-  border-left: 1px solid var(--ink-faded);
-  font-style: italic;
-}
-.essay-body hr { border: 0; text-align: center; margin: 2rem 0; }
-.essay-body hr::after { content: '* * *'; font-family: var(--font-hand); color: var(--ink-faded); font-size: 1.4rem; }
-
-/* Margin notes: in the text on a phone, in the red margin on a wide screen. */
+/* Margin notes: in the text on a phone, in the left margin on a wide screen. */
 .margin-note {
   display: block;
-  margin: 0.25rem 0 0.75rem 1rem;
-  padding-left: 0.6rem;
-  border-left: 1px solid var(--ink-faded);
-  font-size: 1.3rem;
-  line-height: 1.15;
-  color: var(--ink);
+  margin: 0.2rem 0 0.9rem 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--red-soft);
+  font-size: 1.35rem; line-height: 1.15;
 }
-@media (min-width: 60rem) {
+@media (min-width: 62rem) {
   .margin-note {
     float: left; clear: left;
-    width: calc(var(--margin-width) - 1.5rem);
-    margin: 0.15rem 0 0.5rem calc(-1 * (var(--margin-width) + 2.5rem) + 0.75rem);
+    width: calc(var(--gutter) - 1.5rem);
+    margin: 0.2rem 0 0.5rem calc(-1 * var(--gutter));
     padding: 0; border: 0;
-    transform: rotate(-2deg);
     text-align: right;
+    transform: rotate(-3deg);
   }
 }
 
-/* Photographs: loose prints, slightly tilted, with photo corners. */
-.print { margin: 2.5rem 0; max-width: min(100%, 26rem); }
-.print-right { margin-left: auto; }
-.print-paper {
-  position: relative; display: block;
-  background: var(--photo-border);
-  padding: 0.55rem 0.55rem 1.4rem;
-  box-shadow: var(--photo-shadow);
-  transform: rotate(-1.6deg);
-}
-.print-right .print-paper { transform: rotate(1.3deg); }
-.print-paper img { display: block; width: 100%; height: auto; filter: var(--photo-filter); }
-/* the four little black paper corners holding the print */
-.print-paper::before, .print-paper::after,
-.print::before, .print::after { content: none; }
-.print-paper { --c: 1.4rem; }
-.print-paper {
-  background-image:
-    linear-gradient(135deg, var(--photo-corner) 50%, transparent 50%),
-    linear-gradient(225deg, var(--photo-corner) 50%, transparent 50%),
-    linear-gradient(45deg, var(--photo-corner) 50%, transparent 50%),
-    linear-gradient(315deg, var(--photo-corner) 50%, transparent 50%);
-  background-size: var(--c) var(--c);
-  background-position: -0.35rem -0.35rem, calc(100% + 0.35rem) -0.35rem, -0.35rem calc(100% + 0.35rem), calc(100% + 0.35rem) calc(100% + 0.35rem);
-  background-repeat: no-repeat;
-  background-color: var(--photo-border);
-}
-.print figcaption {
-  margin-top: 0.8rem;
-  text-align: center;
-  font-size: 1.35rem;
-  transform: rotate(-1deg);
-}
+/* Photos inside an essay */
+.essay-photo { margin: 2.5rem auto; max-width: min(100%, 25rem); }
+.essay-photo.lean-right { --r: 1.6deg; margin-right: -1rem; }
+.essay-photo.lean-left { --r: -1.8deg; margin-left: -1rem; }
+.essay-photo figcaption { margin-top: 0.9rem; text-align: center; font-size: 1.4rem; transform: rotate(-1deg); }
 
-/* The handwritten date at the top of a page, the way a pupil dates it. */
-.pupil-date {
-  margin: 0 0 1.75rem;
-  text-align: right;
-  font-size: 1.7rem;
-}
-.content-note {
-  margin: 0 0 1rem;
-  font-size: 1.35rem;
-  color: var(--ink-faded);
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  * { transition: none !important; }
 }

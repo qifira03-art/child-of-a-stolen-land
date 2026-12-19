@@ -1,14 +1,13 @@
 ---
-import { t, defaultLang } from '../i18n/ui';
 // Only sections that exist are listed. Things I carried, Words without
 // translation and About are added here when they are built.
 const links = [
-  { href: '/', label: t(defaultLang, 'nav.cover') },
-  { href: '/contents/', label: t(defaultLang, 'nav.contents') },
+  { href: '/', label: 'the album' },
+  { href: '/contents/', label: 'contents' },
 ];
 const path = Astro.url.pathname;
 ---
-<nav class="site-nav hand" aria-label="Notebook">
+<nav class="site-nav hand" aria-label="Album">
   <ul>
     {links.map((l) => (
       <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
@@ -16,9 +15,8 @@ const path = Astro.url.pathname;
   </ul>
 </nav>
 <style>
-  .site-nav { font-size: 1.35rem; }
-  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  .site-nav a { color: var(--ink-faded); text-decoration: none; }
-  .site-nav a:hover { text-decoration: underline; }
-  .site-nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
+  .site-nav { font-size: 1.4rem; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .site-nav a { color: var(--ink); text-decoration: none; opacity: 0.8; }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { opacity: 1; text-decoration: underline; text-decoration-thickness: 1px; }
 </style>

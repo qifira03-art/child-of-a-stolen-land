@@ -1,10 +1,9 @@
 ---
-import { render } from 'astro:content';
+import { render, getEntry } from 'astro:content';
 import Notebook from '../../layouts/Notebook.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import GrassBlade from '../../components/GrassBlade.astro';
+import PressedBlossom from '../../components/PressedBlossom.astro';
 import { getEntries, entryHref, type Entry } from '../../lib/entries';
-import { getEntry } from 'astro:content';
 import { t, defaultLang } from '../../i18n/ui';
 
 export async function getStaticPaths() {
@@ -25,61 +24,89 @@ const carried = d.objects
 const L = defaultLang;
 ---
 <Notebook title={d.title} description={d.excerpt}>
-  <main class="page ruled-margin">
-    <div class="page-inner">
-      <div class="page-top"><SiteNav /></div>
+  <main class="paper entry-wrap">
+    <div class="top"><SiteNav /></div>
 
-      <article class="essay">
-        <header>
-          <p class="pupil-date hand">{d.handwrittenDate}</p>
-          {d.contentNote && <p class="content-note hand">{d.contentNote}</p>}
-          <h1 class="essay-title">{d.title}</h1>
-        </header>
+    <article class="sheet">
+      <header class={`head ${d.photo ? 'has-photo' : ''}`}>
+        <p class="label page-label">{t(L, 'entry.page')} {d.number}</p>
+        <p class="hand pupil-date">{d.handwrittenDate}</p>
+        <h1 class="script title">{d.title}</h1>
+        {d.contentNote && <p class="hand content-note">{d.contentNote}</p>}
+        {d.photo && (
+          <figure class="head-photo">
+            <span class="print taped"><img src={d.photo} alt={d.photoAlt ?? ''} /></span>
+          </figure>
+        )}
+      </header>
 
-        <div class="essay-body">
-          <Content />
-        </div>
+      <div class="essay-body">
+        <Content />
+      </div>
 
-        <footer class="essay-foot">
-          <GrassBlade />
-          {carried.length > 0 && (
-            <p class="carried caption">
-              {t(L, 'nav.carried')}: {carried.map((o, i) => <>{i > 0 && ', '}<span>{o!.data.title}</span></>)}
-            </p>
-          )}
-          <p class="page-number hand" aria-label={`${t(L, 'entry.page')} ${d.number}`}>— {d.number} —</p>
-        </footer>
-      </article>
+      <footer class="foot">
+        <PressedBlossom class="foot-blossom" />
+        {carried.length > 0 && (
+          <p class="caption carried">
+            {t(L, 'nav.carried')}: {carried.map((o, i) => <>{i > 0 && ', '}<span>{o!.data.title}</span></>)}
+          </p>
+        )}
+      </footer>
+    </article>
 
-      <nav class="turn hand" aria-label="Turn the page">
-        <span class="turn-prev">
-          {prev && <a href={entryHref(prev)} rel="prev">← {t(L, 'entry.previous')}</a>}
-        </span>
-        <span class="turn-next">
-          {next && <a href={entryHref(next)} rel="next">{t(L, 'entry.next')} →</a>}
-        </span>
-      </nav>
-    </div>
+    <nav class="turn hand" aria-label="Turn the page">
+      <span>{prev && <a href={entryHref(prev)} rel="prev">← {t(L, 'entry.previous')}</a>}</span>
+      <a href="/" class="to-album">{t(L, 'entry.backToAlbum')}</a>
+      <span class="turn-next">{next && <a href={entryHref(next)} rel="next">{t(L, 'entry.next')} →</a>}</span>
+    </nav>
   </main>
 </Notebook>
 
 <style>
-  .essay-title {
-    font-weight: 400;
-    font-size: var(--step-3);
-    line-height: 1.15;
-    margin: 0 0 2.25rem;
-    letter-spacing: -0.005em;
+  .entry-wrap { min-height: 100vh; padding: 1.25rem 0.75rem 3rem; overflow-x: hidden; }
+  .top { max-width: 52rem; margin: 0 auto 1.5rem; display: flex; justify-content: flex-end; padding: 0 0.5rem; }
+
+  /* A loose written page laid on the album. */
+  .sheet {
+    position: relative;
+    max-width: 52rem; margin: 0 auto;
+    background: var(--sheet);
+    padding: 3rem 1.5rem 2.5rem;
+    box-shadow: 0 0 0 1px var(--sheet-edge), 0 1px 2px rgb(40 30 20 / 0.08), 0 14px 30px -12px rgb(40 30 20 / 0.25);
+    transform: rotate(-0.25deg);
   }
-  .essay-foot { margin-top: 3rem; }
-  .carried { margin: 1.25rem 0 0; }
-  .page-number { text-align: center; margin: 2rem 0 0; color: var(--ink-faded); }
+  .sheet > * { transform: rotate(0.25deg); }
+  .essay-body { max-width: var(--measure); margin: 0 auto; }
+
+  .head { text-align: center; max-width: var(--measure); margin: 0 auto 2.5rem; }
+  .page-label { display: inline-block; margin: 0; padding-bottom: 0.3rem; border-bottom: 1px solid var(--red-soft); color: var(--red); }
+  .pupil-date { margin: 0.9rem 0 0.4rem; font-size: 1.5rem; }
+  .title { font-size: var(--step-2); margin: 0.2rem 0 0; }
+  .content-note { margin: 1.25rem auto 0; font-size: 1.35rem; color: var(--text-soft); max-width: 26rem; }
+  .head-photo { margin: 2.25rem auto 0; width: min(19rem, 80%); --r: 2deg; }
+
+  @media (min-width: 62rem) {
+    .sheet { padding: 4rem 5rem 3rem calc(var(--gutter) + 2rem); }
+    .essay-body, .head { margin-left: 0; }
+    .head.has-photo { text-align: left; padding-right: 15rem; min-height: 15rem; }
+    .head-photo { position: absolute; top: 2.5rem; right: -2.5rem; width: 16.5rem; margin: 0; --r: 3deg; }
+  }
+
+  .foot { max-width: var(--measure); margin: 3rem auto 0; display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+  .carried { margin: 0; }
+  .foot-blossom { width: 5rem; transform: rotate(-24deg); opacity: 0.85; order: 2; }
+
   .turn {
-    display: flex; justify-content: space-between; gap: 1rem;
-    margin-top: 2.5rem; padding-top: 1rem;
-    border-top: 1px dashed var(--grid-line);
-    font-size: 1.5rem;
+    max-width: 52rem; margin: 2rem auto 0; padding: 0 0.5rem;
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: baseline;
+    font-size: 1.45rem;
   }
-  .turn a { text-decoration: none; }
+  .turn a { color: var(--ink); text-decoration: none; }
   .turn a:hover { text-decoration: underline; }
+  .turn-next { text-align: right; }
+  .to-album { font-size: 1.25rem; opacity: 0.75; }
+  @media (max-width: 30rem) {
+    .turn { grid-template-columns: 1fr 1fr; }
+    .to-album { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+  }
 </style>

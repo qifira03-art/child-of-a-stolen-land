@@ -13,7 +13,9 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@fontsource/caveat": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/lora": "^5.3.1",
+    "@fontsource/marck-script": "^5.3.1",
     "@fontsource/pt-mono": "^5.3.1",
     "astro": "^7.5.2"
   },

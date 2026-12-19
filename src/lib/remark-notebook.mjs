@@ -72,8 +72,8 @@ export function remarkNotebook() {
       parent.children[index] = {
         type: 'html',
         value:
-          `<figure class="print print-${photo % 2 ? 'left' : 'right'}">` +
-          `<span class="print-paper"><img src="${escape(img.url)}" alt="${escape(img.alt ?? '')}" loading="lazy" decoding="async" /></span>` +
+          `<figure class="essay-photo ${photo % 2 ? 'lean-left' : 'lean-right'}">` +
+          `<span class="print ${photo % 2 ? 'cornered' : 'taped'}"><img src="${escape(img.url)}" alt="${escape(img.alt ?? '')}" loading="lazy" decoding="async" /></span>` +
           caption +
           `</figure>`,
       };

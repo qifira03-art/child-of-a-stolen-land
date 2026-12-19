@@ -1,6 +1,6 @@
 # Child of a Stolen Land
 
-A web diary written like a school exercise book. Built with [Astro](https://astro.build) as a static site.
+A web diary laid out like a family photo album: a title page of scattered photographs, each one opening a journal page. Built with [Astro](https://astro.build) as a static site.
 
 ## Run it on your laptop
 
@@ -20,7 +20,7 @@ npm run dev      # then open http://localhost:4321
 | Diary entries | `src/content/entries/*.md` |
 | Things I carried | `src/content/objects/*.md` |
 | Words without translation | `src/content/words/*.md` |
-| Colours, fonts, grid paper, margin width | `src/styles/tokens.css` |
+| Colours, fonts, paper texture, photo look | `src/styles/tokens.css` |
 | Interface words (menu, "next page"…) | `src/i18n/ui.ts` |
 | Photos for the site | `public/photos/` |
 | What each field means | `src/content.config.ts` |
@@ -40,6 +40,9 @@ marginNotes:                  # optional; put {{note:apricot}} in the text
   - id: apricot
     text: "a handwritten aside"
 objects: [house-key]          # optional; file names from objects/
+photo: /photos/river.jpg      # optional; the photo for this page in the album
+photoAlt: "what the photo shows"
+photoCaption: "handwritten under the photo"   # optional, defaults to the title
 ---
 ```
 
@@ -70,3 +73,5 @@ English stays at the site root, with no `/en/` in the address.
 ## Privacy
 
 No analytics, trackers or social share buttons. Sample content uses no real full names or home addresses.
+
+An entry without a `photo` still appears in the album as an empty space where a photo used to be, with only its corners left.

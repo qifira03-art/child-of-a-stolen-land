@@ -32,6 +32,16 @@ const entries = defineCollection({
       .optional(),
     /** Things I carried that appear in this entry (file names in objects/). */
     objects: z.array(reference('objects')).optional(),
+    /**
+     * The photo that stands for this page in the album. Clicking it on the
+     * title page opens the entry. Path under public/ (run `npm run photos`
+     * first). Leave it out and the album shows an empty space with only the
+     * photo corners left.
+     */
+    photo: z.string().optional(),
+    photoAlt: z.string().optional(),
+    /** Handwritten on the album page under the photo. Defaults to the title. */
+    photoCaption: z.string().optional(),
     /** A small, gentle handwritten line above the entry. Never a warning banner. */
     contentNote: z.string().optional(),
     /** Marks test content. Sample entries must also say SAMPLE in the title. */
