@@ -1,0 +1,136 @@
+/*
+ * Design tokens — the one place to change how the notebook looks.
+ * Colours, fonts, grid paper, margin width, motion.
+ *
+ * Light theme: a Soviet-era school exercise book in daylight.
+ * Dark theme: the same notebook read at night with the lights off.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Colours: paper and dust ─────────────────────────── */
+  --paper: #f3efe3;            /* notebook-paper off-white */
+  --paper-deep: #e9e2cf;       /* edges, the cover label, photo backs */
+  --cover: #8e9a8a;            /* faded exercise-book cover */
+  --cover-shade: #6f7a6c;
+
+  /* ── Colours: ink and graphite ───────────────────────── */
+  --text: #26241f;             /* coal: essay text */
+  --text-soft: #5b5750;        /* ash: captions, quiet labels */
+  --ink: #1d3a8a;              /* ballpoint blue: handwriting and links */
+  --ink-faded: #4a62a8;        /* ballpoint that has been pressed lightly */
+  --pencil: #6b6861;           /* graphite for the contents page */
+  --ochre: #a9843f;            /* faded steppe ochre: drawings only, too pale for text */
+
+  /* The one accent: the teacher's red pen. Use sparingly. */
+  --red: #b3302a;
+  --red-margin: rgb(179 48 42 / 0.55);   /* the ruled margin line */
+
+  /* ── Grid paper ──────────────────────────────────────── */
+  --grid-size: 1.25rem;                  /* one square, ~5 mm on paper */
+  --grid-line: rgb(80 120 160 / 0.16);   /* faded blue-grey squares */
+  --grid-line-width: 1px;
+
+  /* ── The margin ──────────────────────────────────────── */
+  --margin-width: 9rem;          /* red-ruled margin on wide screens */
+  --margin-width-narrow: 1.5rem; /* on a phone the margin is just a line */
+  --measure: 38rem;              /* line length of the essay */
+
+  /* ── Type ────────────────────────────────────────────── */
+  /* All three cover Latin, Latin Extended (Polish) and Cyrillic. */
+  --font-essay: 'Lora', 'PT Serif', Georgia, 'Times New Roman', serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-caption: 'PT Mono', 'Courier New', ui-monospace, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* essay body */
+  --step-1: 1.35rem;
+  --step-2: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  --step-3: clamp(2rem, 1.5rem + 2vw, 2.9rem);
+  --hand-size: 1.45em;          /* Caveat runs small; scale it up */
+  --leading: 1.75;              /* roughly sits on the grid */
+
+  /* ── Photographs ─────────────────────────────────────── */
+  --photo-border: #fbf9f3;
+  --photo-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 6px 14px rgb(0 0 0 / 0.10);
+  --photo-filter: sepia(0.18) saturate(0.85) brightness(1.06) contrast(0.92);
+  --photo-corner: #2b2925;
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --fade-in: 1.6s;              /* the only animation: a slow page fade */
+}
+
+/* Night: ash-black page, faded blue ink. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1a1917;
+    --paper-deep: #24221f;
+    --cover: #3b423a;
+    --cover-shade: #2c322b;
+
+    --text: #d8d2c4;
+    --text-soft: #a39d90;
+    --ink: #94aadf;
+    --ink-faded: #7b8fbf;
+    --pencil: #a6a197;
+    --ochre: #b8995a;
+
+    --red: #db7a70;
+    --red-margin: rgb(219 122 112 / 0.40);
+
+    --grid-line: rgb(150 170 200 / 0.08);
+
+    --photo-border: #d9d3c4;
+    --photo-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 16px rgb(0 0 0 / 0.45);
+    --photo-filter: sepia(0.2) saturate(0.75) brightness(0.88) contrast(0.95);
+    --photo-corner: #0d0c0b;
+  }
+}
+
+/* A manual override, if a theme switch is ever added. */
+:root[data-theme='dark'] {
+  --paper: #1a1917;
+  --paper-deep: #24221f;
+  --cover: #3b423a;
+  --cover-shade: #2c322b;
+  --text: #d8d2c4;
+  --text-soft: #a39d90;
+  --ink: #94aadf;
+  --ink-faded: #7b8fbf;
+  --pencil: #a6a197;
+  --ochre: #b8995a;
+  --red: #db7a70;
+  --red-margin: rgb(219 122 112 / 0.40);
+  --grid-line: rgb(150 170 200 / 0.08);
+  --photo-border: #d9d3c4;
+  --photo-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 16px rgb(0 0 0 / 0.45);
+  --photo-filter: sepia(0.2) saturate(0.75) brightness(0.88) contrast(0.95);
+  --photo-corner: #0d0c0b;
+}
+
+/*
+ * Grid paper, drawn in CSS (no image). Add the class to any surface.
+ * Two repeating gradients: vertical and horizontal hairlines.
+ */
+.grid-paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width)),
+    linear-gradient(to bottom, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width));
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* The red ruled margin on the left of a page. */
+.ruled-margin {
+  --_margin: var(--margin-width-narrow);
+  background-image:
+    linear-gradient(to right, transparent calc(var(--_margin) - 1px), var(--red-margin) calc(var(--_margin) - 1px), var(--red-margin) var(--_margin), transparent var(--_margin)),
+    linear-gradient(to right, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width)),
+    linear-gradient(to bottom, var(--grid-line) var(--grid-line-width), transparent var(--grid-line-width));
+  background-size: 100% 100%, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
+  background-color: var(--paper);
+}
+@media (min-width: 60rem) {
+  .ruled-margin { --_margin: var(--margin-width); }
+}

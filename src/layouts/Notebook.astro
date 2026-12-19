@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import { t, defaultLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+}
+const { title, description, lang = defaultLang } = Astro.props;
+const siteTitle = t(lang, 'site.title');
+const pageTitle = title ? `${title} · ${siteTitle}` : siteTitle;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="color-scheme" content="light dark" />
+    <!-- No analytics, trackers or share buttons, on purpose. -->
+    <meta name="referrer" content="no-referrer" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

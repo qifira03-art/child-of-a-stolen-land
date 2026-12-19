@@ -1,0 +1,30 @@
+/**
+ * Interface words (not essay text) for each language.
+ * Only English is filled in. Polish ('pl') and Ukrainian ('uk') get their own
+ * blocks here later; any missing key falls back to English.
+ */
+export const languages = { en: 'English' } as const;
+export const defaultLang = 'en';
+export type Lang = keyof typeof languages;
+
+export const ui = {
+  en: {
+    'site.title': 'Child of a Stolen Land',
+    'nav.cover': 'cover',
+    'nav.contents': 'contents',
+    'nav.carried': 'things I carried',
+    'nav.words': 'words without translation',
+    'nav.about': 'about',
+    'entry.previous': 'previous page',
+    'entry.next': 'next page',
+    'entry.page': 'page',
+    'cover.latest': 'the last page written',
+    'cover.subject': 'Exercise book',
+  },
+} as const;
+
+export type UIKey = keyof (typeof ui)['en'];
+
+export function t(lang: Lang = defaultLang, key: UIKey): string {
+  return (ui[lang] as Record<string, string>)[key] ?? ui[defaultLang][key];
+}
