@@ -1,0 +1,26 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { photoCredits } from '../credits';
+---
+<Notebook title="Photo credits">
+  <main class="paper wrap">
+    <div class="top"><SiteNav /></div>
+    <article class="sheet">
+      <h1 class="script title">Photo credits</h1>
+      <p>Some photographs on this site are placeholders from Wikimedia Commons, used under their licences until the author's own photographs replace them.</p>
+      <ul>
+        {photoCredits.map((c) => (
+          <li><a href={c.source}>{c.title}</a> — {c.author}, {c.license}</li>
+        ))}
+      </ul>
+    </article>
+  </main>
+</Notebook>
+<style>
+  .wrap { min-height: 100vh; padding: 1.25rem 0.75rem 3rem; }
+  .top { max-width: 44rem; margin: 0 auto 1.5rem; display: flex; justify-content: flex-end; }
+  .sheet { max-width: 44rem; margin: 0 auto; background: var(--sheet); padding: 3rem clamp(1.5rem, 6vw, 4rem); box-shadow: 0 0 0 1px var(--sheet-edge), 0 14px 30px -12px rgb(40 30 20 / 0.25); }
+  .title { font-size: var(--step-2); text-align: center; margin: 0 0 1.5rem; }
+  li { margin-bottom: 0.5rem; }
+</style>

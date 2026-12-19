@@ -1,6 +1,6 @@
 # Child of a Stolen Land
 
-A web diary laid out like a family photo album: a title page of scattered photographs, each one opening a journal page. Built with [Astro](https://astro.build) as a static site.
+A web diary laid out like a family photo album. The first screen shows the name and what the diary is; below it is a wall of photographs, one for every journal page. Adding an entry with a `photo` adds a photo to the wall. Built with [Astro](https://astro.build) as a static site.
 
 ## Run it on your laptop
 
@@ -51,6 +51,9 @@ Write `~~like this~~` to cross a word out and leave it visible.
 Season names exist only in the entries, so renaming a season means changing it in those files. Seasons appear in the order of their earliest entry.
 
 ## Photos
+
+Placeholder photos from Wikimedia Commons are named `placeholder-*.jpg` and credited in `src/credits.ts` (shown on /credits/). Replace them with your own and remove their credit lines. The first-screen photos are set in `src/site.ts`.
+
 
 Every photo must have its location and camera data removed before it goes on the site:
 

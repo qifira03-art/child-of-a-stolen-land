@@ -25,6 +25,13 @@ export const ui = {
     'cover.open': 'open the page',
     'contents.title': 'Contents',
     'album.kicker': 'a family album',
+    'home.kind': 'a web diary',
+    // What this diary is and why it exists, in a sentence or two.
+    'home.purpose': '[What this diary is, and why — a few lines written by the author]',
+    'home.toWall': 'the wall of photographs',
+    'wall.title': 'The wall',
+    'wall.hint': 'every photograph is a page. Choose one to read it.',
+    'wall.new': 'new',
     'album.hint': 'choose a photograph to open its page',
     'album.pages': 'Pages of the album',
     'album.allPages': 'all pages, in order',
